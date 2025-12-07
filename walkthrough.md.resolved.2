@@ -1,0 +1,34 @@
+# F1 Racing - Anti-Gravity Edition (v2)
+
+Successfully upgraded the game with deep simulation mechanics and AI rivals.
+
+## New Features (v2)
+
+### 1. Car Condition System
+- **Damage**: Driving into walls or crashing reduces `Health`. Below 50%, smoke appears. Below 30%, engine sound changes.
+- **Tire Wear & Fuel**: Aggressive turning wears tires. Accelerating burns fuel. 
+- **HUD**: Added bars for Health, Tires, and Fuel.
+
+### 2. Pit Stop
+- **Mechanic**: Drive into the yellow "Pit Box" near the start line to repair health and refuel.
+
+### 3. AI Rivals
+- **Bot**: A simple AI rival (Orange Car) now races on the track. Ideally, it prevents you from feeling lonely in single-player.
+
+### 4. Lap Timing
+- **Sectors**: Invisible triggers track your progress.
+- **Validation**: You must pass Sector 1 -> Sector 2 -> Finish Line to complete a lap.
+
+### 5. Weather Physics
+- **Rain/Storm**: Now affects traction. Driving in the rain is slippery (reduced steering/engine force).
+
+## How to Run
+Follows the same process as v1:
+1.  Start Server: `cd server && npm start`
+2.  Start Client: `cd client && npm run dev`
+
+## File Structure Update
+- [Car.tsx](file:///C:/Users/jonna/.gemini/antigravity/scratch/f1-racing/client/src/Car.tsx): Updated with physics logic for weather/condition.
+- [LapSystem.tsx](file:///C:/Users/jonna/.gemini/antigravity/scratch/f1-racing/client/src/LapSystem.tsx): Handles checkpoints.
+- [BotCar.tsx](file:///C:/Users/jonna/.gemini/antigravity/scratch/f1-racing/client/src/BotCar.tsx): AI Controller.
+- [PitStop.tsx](file:///C:/Users/jonna/.gemini/antigravity/scratch/f1-racing/client/src/PitStop.tsx): Repair zone.

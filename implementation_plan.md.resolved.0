@@ -1,0 +1,60 @@
+# Anti-Gravity F1 Racing Implementation Plan
+
+## Goal Description
+Build a cinematic, cross-platform Anti-Gravity F1 racing game ("F1 Racing") with multiplayer, weather, and deep vehicle mechanics.
+**Note on Architecture:** Due to environment restrictions preventing the use of Unity/Unreal Editor, this implementation will use a **WebGL + Node.js** stack (React-Three-Fiber, Three.js, Cannon-es) to deliver a 100% playable, cross-platform (browser-based) "functional equivalent" as requested.
+
+## User Review Required
+> [!IMPORTANT]
+> **Tech Stack Adaptation**: I am substituting Unity/URP with **React-Three-Fiber (WebGL)** to ensure you receive a fully working, runnable version immediately. The source code structure will be organized similarly to a Unity project (Components, Managers) to ease future porting if desired.
+
+> [!WARNING]
+> **Performance**: WebGL performance is highly dependent on the browser. Mobile performance on Android will rely on Chrome/Firefox mobile optimization.
+
+## Proposed Changes
+
+### Project Structure
+Root: `projects/f1-racing`
+- `client/`: Vite + React + R3F (Frontend)
+- `server/`: Node.js + Express + Socket.io (Backend)
+- `shared/`: Shared Types (DTOs, Physics config)
+
+### Frontend (Client)
+#### [NEW] [Client Architecture]
+- **Canvas/Scene**: Main R3F Canvas with Post-processing (Bloom, Motion Blur).
+- **PhysicsWorld**: Wrapper for Cannon-es physics.
+- **Components**:
+    - `CarController.tsx`: Drives physics body, manages inputs, handles "Anti-Gravity" alignment.
+    - `TrackSegment.tsx`: Renders track mesh + collider.
+    - `WeatherSystem.tsx`: Controls particles (rain/snow) and environment lighting.
+    - `HUD.tsx`: React overlay for Speed, Lap, Position, Health.
+- **Assets**: minimal procedural generation for tracks to ensure "runnable" state without external requests.
+
+### Backend (Server)
+#### [NEW] [Server Architecture]
+- **GameLoop**: 30Hz server tick for validating positions.
+- **RoomManager**: Manages Lobbies and Race sessions.
+- **State**: In-memory Redis-like store (using Map for prototype simplicity) for Player Positions, Laps, Weather State.
+
+### Core Mechanics
+#### [NEW] Anti-Gravity Physics
+- **Logic**: The car will perform a raycast downwards (relative to itself).
+- If a track surface is found, the car's "Up" vector aligns to the surface normal.
+- Gravity is applied *towards* the track surface, allowing ceiling driving.
+
+#### [NEW] Weather System
+- **State Machine**: Cycles through `Clear` -> `Rain` -> `Storm`.
+- **Effect**: Updates global `friction` coefficients in the Physics engine.
+
+## Verification Plan
+
+### Automated Tests
+- **Unit Tests**: Test logic for Lap Validation and Vector Math (Anti-gravity alignment calculations).
+- `npm run test` in server directory.
+
+### Manual Verification
+1.  **Launch**: Run `npm run dev` (Client) and `npm run start` (Server).
+2.  **Core Drive**: Use Keyboard (WASD) to drive. Verify car accelerates and turns.
+3.  **Anti-Gravity**: Drive onto a ramp/wall section. Verify car rotates to match wall and sticks to it.
+4.  **Weather**: Trigger weather change via DevTools or wait. Verify rain particles appear and car becomes "slippery".
+5.  **Multiplayer**: Open two browser tabs. Join same lobby. Verify movement of Player 2 simulates in Player 1's view.

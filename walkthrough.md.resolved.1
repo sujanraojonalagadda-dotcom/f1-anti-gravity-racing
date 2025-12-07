@@ -1,0 +1,51 @@
+# F1 Racing - Project Walkthrough
+
+I have successfully built the **Anti-Gravity F1 Racing Game** using a WebGL + Node.js stack. This ensures the game is cross-platform and runnable immediately in your browser.
+
+## Key Features Implemented
+
+### 1. Anti-Gravity Physics
+- **Mechanic**: The car uses a custom raycasting stabilizer. It detects the surface normal beneath it and applies an artificial gravity force towards the track.
+- **Tube Track**: Included a twisted [TubeTrack](file:///C:/Users/jonna/.gemini/antigravity/scratch/f1-racing/client/src/TubeTrack.tsx#5-39) component that demonstrates driving upside down and on walls.
+- **Controls**: WASD on Desktop, Touch D-Pad on Mobile.
+
+### 2. Dynamic Weather
+- **Visuals**: A particle-based rain system and volumetric fog.
+- **Cycle**: The weather cycles from Clear -> Rain -> Storm every 10 seconds (for demo purposes).
+
+### 3. Multiplayer
+- **Architecture**: Authoritative Server (Node.js) + Client interpolation.
+- **Sync**: Position and Rotation are synced in real-time (~30Hz) via WebSockets.
+- **Lobbies**: Basic lobby handling (auto-join on connect).
+
+### 4. Cinematic Visuals & Audio
+- **Visuals**: Added Bloom and Chromatic Aberration for a high-speed, futuristic look.
+- **Audio**: Procedural Engine Sound synthesizes engine RPM using Web Audio API (no assets required).
+
+## How to Run
+
+### Step 1: Start the Server
+The background server handles multiplayer syncing.
+```bash
+cd server
+npm install
+npm start
+```
+
+### Step 2: Start the Client
+The frontend is built with React and Three.js.
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Open the URL provided (usually `http://localhost:5173`).
+To test multiplayer, open the URL in **two different browser windows**.
+
+## Files Created
+- [client/src/Car.tsx](file:///C:/Users/jonna/.gemini/antigravity/scratch/f1-racing/client/src/Car.tsx): Core physics controller.
+- [client/src/TubeTrack.tsx](file:///C:/Users/jonna/.gemini/antigravity/scratch/f1-racing/client/src/TubeTrack.tsx): Procedural anti-gravity track.
+- [client/src/Weather.tsx](file:///C:/Users/jonna/.gemini/antigravity/scratch/f1-racing/client/src/Weather.tsx): Visual effects.
+- [server/index.js](file:///C:/Users/jonna/.gemini/antigravity/scratch/f1-racing/server/index.js): Multiplayer game server.
+- [client/src/AudioManager.tsx](file:///C:/Users/jonna/.gemini/antigravity/scratch/f1-racing/client/src/AudioManager.tsx): Engine sound synthesizer.
